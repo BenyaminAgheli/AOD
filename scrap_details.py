@@ -3,6 +3,7 @@ import json
 import os
 import re
 from datetime import datetime
+
 from playwright.async_api import async_playwright
 
 
@@ -16,7 +17,7 @@ OUTPUT_DIR = "details"
 TODAY = datetime.now().strftime("%Y-%m-%d")
 
 # -1 = All ads
-ADS_LIMIT = 5
+ADS_LIMIT = 2
 
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, f"{TODAY}.json")
 
@@ -41,13 +42,15 @@ def load_today_ads():
 
 
 # =========================
-# Extract Information
+# Extract CPU Specifications
 # =========================
 
 async def extract_details(page):
 
     details = {
         "last_update": None,
+        "title": None,
+        "description": None,
         "cpu": None,
         "brand": None,
         "storage": None,
@@ -57,7 +60,21 @@ async def extract_details(page):
         "price": None
     }
 
-    rows = page.locator("div.kt-unexpandable-row")
+    title = await page.locator(
+        "h1.kt-page-title__title.kt-page-title__title--responsive-sized"
+    ).first.text_content()
+
+    description = await page.locator(
+        "p.kt-description-row__text.kt-description-row__text--primary"
+    ).nth(1).first.text_content()
+
+    details["title"] = title.strip() if title else None
+    details["description"] = description.strip() if description else None
+
+    # Extract specifications
+    rows = page.locator(
+        "div.kt-unexpandable-row"
+    )
 
     count = await rows.count()
 
@@ -76,9 +93,14 @@ async def extract_details(page):
 
         row = rows.nth(i)
 
-        title = await row.locator(
+        title_locator = row.locator(
             ".kt-unexpandable-row__title"
-        ).inner_text()
+        )
+
+        if await title_locator.count() == 0:
+            continue
+
+        field_title = (await title_locator.first.inner_text()).strip()
 
         value_locator = row.locator(
             ".kt-unexpandable-row__value, "
@@ -90,27 +112,30 @@ async def extract_details(page):
 
         value = (await value_locator.first.inner_text()).strip()
 
-        key = field_mapping.get(title.strip())
+        key = field_mapping.get(field_title)
 
         if key:
             details[key] = value
 
-    # Extract last update from hidden HTML section
-    description = page.locator(
+    # Extract last update from hidden HTML
+    update_section = page.locator(
         ".kt-description-row__text--primary"
     )
 
-    if await description.count() > 0:
+    if await update_section.count() > 0:
 
-        text = await description.first.inner_text()
+        texts = await update_section.all_inner_texts()
 
-        match = re.search(
-            r"آخرین به‌روز‌رسانی:\s*(.+)",
-            text
-        )
+        for text in texts:
 
-        if match:
-            details["last_update"] = match.group(1).strip()
+            match = re.search(
+                r"آخرین به‌روز‌رسانی:\s*(.+)",
+                text
+            )
+
+            if match:
+                details["last_update"] = match.group(1).strip()
+                break
 
     return details
 
@@ -121,13 +146,17 @@ async def extract_details(page):
 
 def save_results(results):
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+    temp_file = OUTPUT_FILE + ".tmp"
+
+    with open(temp_file, "w", encoding="utf-8") as f:
         json.dump(
             results,
             f,
             ensure_ascii=False,
             indent=4
         )
+
+    os.replace(temp_file, OUTPUT_FILE)
 
 
 # =========================
@@ -179,7 +208,9 @@ async def main():
 
                 save_results(results)
 
-                print(f"Extracted: {details}")
+                print(
+                    f"Title: {details['title']}"
+                )
 
             except Exception as e:
 
