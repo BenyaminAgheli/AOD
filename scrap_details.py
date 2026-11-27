@@ -17,7 +17,7 @@ OUTPUT_DIR = "details"
 TODAY = datetime.now().strftime("%Y-%m-%d")
 
 # -1 = All ads
-ADS_LIMIT = 2
+ADS_LIMIT = 20
 
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, f"{TODAY}.json")
 
