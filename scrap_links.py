@@ -22,6 +22,8 @@ TODAY_FILE = os.path.join(OUTPUT_DIR, f"{TODAY}.json")
 YESTERDAY_FILE = os.path.join(OUTPUT_DIR, f"{YESTERDAY}.json")
 ALL_ADS_FILE = os.path.join(OUTPUT_DIR, "all_ads.json")
 
+BROWSER_HEADLESS = True
+
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
@@ -165,7 +167,7 @@ async def main():
     async with async_playwright() as p:
 
         browser = await p.chromium.launch(
-            headless=False,
+            headless=BROWSER_HEADLESS,
             executable_path="/snap/bin/chromium"
         )
 
