@@ -65,7 +65,6 @@ async def main():
                     print(f"Title: {details.get('title')}")
                     print(f"CPU spec: {details.get('cpu')}")
                     print(f"Detected CPU models: {details.get('cpu_models')}")
-                    print(f"Selected CPU model: {details.get('cpu_model')}")
 
                 except Exception as error:
                     print(f"Error scraping {url}: {error}")

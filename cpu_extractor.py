@@ -170,7 +170,20 @@ def extract_cpu_models(title, description):
         for match in pattern.finditer(text):
             model = normalize_cpu_model(match.group(0))
 
-            if model not in found_models:
+            # Different patterns may capture overlapping parts of the same
+            # CPU mention. Keep the more complete capture in that case.
+            overlapping_index = next(
+                (
+                    index
+                    for index, existing in enumerate(found_models)
+                    if model in existing or existing in model
+                ),
+                None,
+            )
+
+            if overlapping_index is None:
                 found_models.append(model)
+            elif len(model) > len(found_models[overlapping_index]):
+                found_models[overlapping_index] = model
 
     return found_models

@@ -25,10 +25,17 @@ async def main():
     # included in the global archive block for the current date.
     links_to_process = all_ads.get(TODAY, [])
     # links_to_process = [
-    #     "https://divar.ir/v/%D9%81%D8%B1%D9%88%D8%B4-%D9%84%D9%BE-%D8%AA%D8%A7%D9%BE-%D8%AD%D8%B1%D9%81%D9%87-%D8%A7%DB%8C-asus-transformer-3-pro/waNET0mG",
-    #     "https://divar.ir/v/%D9%84%D9%BE%D8%AA%D8%A7%D9%BE-%D8%AF%D9%84-%D8%AA%D8%A7%DA%86-dell-5420-%D8%B3%D8%A8%DA%A9-%D9%88-%D8%AE%D9%88%D8%B4-%D8%B3%D8%A7%D8%AE%D8%AA/gavf0Cno",
-    #     "https://divar.ir/v/%D9%84%D9%BE-%D8%AA%D8%A7%D9%BE/waNAzmXW",
+    #         "https://divar.ir/v/%D9%84%D9%BE-%D8%AA%D8%A7%D9%BE-%D8%A7%DB%8C%D8%B3%D8%B1-acer-%D9%86%D8%B3%D9%84-%DB%B1%DB%B0/ga0qxodh",
+    #         "https://divar.ir/v/%D9%84%D9%BE%D8%AA%D8%A7%D9%BE-lenovo-ideapad-slim-3-corei5-13400h-16g-ddr5/waMsHLn-",
+    #         "https://divar.ir/v/asus-tuf-gaming-f15-fx506hf-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D9%85%D9%88%D8%B3/waG8cgzr",
+    #         "https://divar.ir/v/%D9%84%D9%86%D9%88%D9%88-%DB%B2%DB%B0%DB%B2%DB%B3-%D8%A2%DA%A9%D8%A8%D9%86%D8%AF-%D8%A7%D9%82%D8%B3%D8%A7%D8%B7%DB%8C-%D8%A8%D8%AF%D9%88%D9%86-%D8%B3%D9%88%D8%AF-%D8%AF%D8%A7%D9%86%D8%B4%D8%AC%D9%88%DB%8C%DB%8C/QaBdBZEj",
+    #         "https://divar.ir/v/%D9%86%D9%88%DB%8C-%D9%86%D9%88-lenovo-v15-%D9%86%D8%B3%D9%84-11-%DA%AF%D8%B1%D8%A7%D9%81%DB%8C%DA%A9%DB%B2%DA%AF%DB%8C%DA%AF-%D9%87%D8%A7%D8%B1%D8%AF-128-%D8%A7%D8%B3/ga8vDFdA",
+    #         "https://divar.ir/v/%D9%84%D9%BE-%D8%AA%D8%A7%D9%BE-%D9%84%D9%85%D8%B3%DB%8C-%D8%AA%DB%8C%D9%86%DA%A9-%D9%BE%D8%AF-%D9%84%D9%86%D9%88%D9%88-i7-%D9%86%D8%B3%D9%8410-%D8%B3%D8%A8%DA%A9-%D9%88-%D8%A8%D8%A7%D8%B1%DB%8C%DA%A9-%D9%85%D8%B4%D9%87%D8%AF/gaVbRtRP",
+    #         "https://divar.ir/v/%D9%84%D9%BE-%D8%AA%D8%A7%D9%BE-%D9%84%D9%85%D8%B3%DB%8C-hp-elitebook-%DB%B2%D8%AF%D8%B1%DB%B1-i5-%D9%86%D8%B3%D9%84-%DB%B8-%D8%B1%D9%85-%DB%B1%DB%B6/ga1z4bXj",
+    #         "https://divar.ir/v/%D8%B7%D8%B1%D8%AD-%D9%81%D8%B1%D9%88%D8%B4-%D9%84%D9%BE-%D8%AA%D8%A7%D9%BE-%DA%A9%D8%A7%D8%B1%D9%85%D9%86%D8%AF%D8%A7%D9%86-%D9%88-%D8%A8%D8%A7%D8%B2%D9%86%D8%B4%D8%B3%D8%AA%DA%AF%D8%A7%D9%86-%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7-%D8%A2%D8%B3%D8%A7%D9%86/QaaZpPqA",
+    #         "https://divar.ir/v/%D8%A8%D8%B2%D8%B1%DA%AF%D8%AA%D8%B1%DB%8C%D9%86-%D8%AC%D8%B4%D9%86%D9%88%D8%A7%D8%B1%D9%87-%D9%81%D8%B1%D9%88%D8%B4-%D9%84%D9%BE-%D8%AA%D8%A7%D9%BE-%D9%81%D8%B1%D8%B5%D8%AA-%D9%85%D8%AD%D8%AF%D9%88%D8%AF-%D8%A7%D8%B2-%D8%AF%D8%B3%D8%AA-%D9%86%D8%AF%D9%87/QaaZ5Pt1",
     # ]
+
     # Also include today's links that were already present in the daily
     # file but were excluded from the global block because they existed
     # yesterday, matching the previous details script's input behavior

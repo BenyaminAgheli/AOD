@@ -281,7 +281,6 @@ async def scrape_ad_details(url, page):
     )
 
     details["cpu_models"] = cpu_models
-    details["cpu_model"] = cpu_models[0] if cpu_models else None
 
     return details
 
@@ -320,10 +319,7 @@ async def scrape_all_details(ad_links):
                     save_laptop_results(results)
 
                     print(f"Title: {details['title']}")
-                    print(
-                        "CPU: "
-                        f"{details['cpu_model'] or 'Not found'}"
-                    )
+                    print(f"CPU models: {details['cpu_models'] or 'Not found'}")
 
                 except Exception as error:
                     print(f"Error scraping {url}: {error}")
