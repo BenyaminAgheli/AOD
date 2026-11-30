@@ -226,6 +226,9 @@ async def extract_details(page):
             if value:
                 value = value.split(" - ")[0]
 
+        if key == "price":
+            value = value.replace("(مقطوع)", "").strip()
+
         #print(key,value)
 
         if key:
