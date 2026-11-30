@@ -210,13 +210,6 @@ async def extract_details(page):
 
         field_title = (await title_locator.first.inner_text()).strip()
 
-        if any(
-            keyword.casefold() in field_title.casefold()
-            for keyword in EXCLUDED_TITLE_KEYWORDS
-        ):
-            print(f"Skipped: {title}")
-            continue
-
         value_locator = row.locator(
             ".kt-unexpandable-row__value, "
             ".kt-unexpandable-row__action"
@@ -272,6 +265,19 @@ async def scrape_ad_details(url, page):
     await page.wait_for_timeout(DETAIL_PAGE_WAIT_MS)
 
     details = await extract_details(page)
+    title = details.get("title") or ""
+    matched_keyword = next(
+        (
+            keyword
+            for keyword in EXCLUDED_TITLE_KEYWORDS
+            if keyword.casefold() in title.casefold()
+        ),
+        None,
+    )
+    if matched_keyword:
+        print(f"Skipped ad: title contains excluded keyword '{matched_keyword}': {title}")
+        return None
+
     details["url"] = url
 
     # CPU extraction is performed directly from title and description.
@@ -313,6 +319,9 @@ async def scrape_all_details(ad_links):
 
                 try:
                     details = await scrape_ad_details(url, page)
+                    if details is None:
+                        continue
+
                     results.append(details)
 
                     # Save after each successful ad, as in the original script.
