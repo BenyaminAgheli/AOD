@@ -8,7 +8,10 @@ from pathlib import Path
 SEARCH_URL = ("https://divar.ir/s/mashhad/laptop-notebook-macbook?recent_ads=1d")
 
 # -1 = process all today's ads; otherwise process only the first N ads.
-ADS_LIMIT = 50
+ADS_LIMIT = 15
+
+# Number of ads to send when running telegram.py directly; -1 sends all.
+TELEGRAM_AD_LIMIT = -1
 
 # Ads containing these keywords in their title will be ignored.
 EXCLUDED_TITLE_KEYWORDS = ["اقساط", "قسط", "اقساطی", "فسطی", "حراج", "جشنواره", "شرایط"]

@@ -162,6 +162,7 @@ async def extract_details(page):
     details = {
         "last_update": None,
         "title": None,
+        "image": None,
         "description": None,
         "cpu": None,
         "brand": None,
@@ -182,6 +183,10 @@ async def extract_details(page):
 
     details["title"] = title.strip() if title else None
     details["description"] = description.strip() if description else None
+
+    image_locator = page.locator("img.kt-image-block__image").first
+    if await image_locator.count() > 0:
+        details["image"] = await image_locator.get_attribute("src")
 
     # Extract specifications
     rows = page.locator("div.kt-unexpandable-row")

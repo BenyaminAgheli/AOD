@@ -3,6 +3,7 @@ import asyncio
 from config import TODAY, RESULTS_FILE
 from storage import initialize_ad_storage
 from scraper import collect_ad_links, scrape_all_details
+from telegram import publish_results
 
 
 async def main():
@@ -41,6 +42,7 @@ async def main():
     # yesterday, matching the previous details script's input behavior
     # only where the global block contains them.
     await scrape_all_details(links_to_process)
+    publish_results()
 
     print("\n" + "=" * 60)
     print("ALL TASKS COMPLETED")
