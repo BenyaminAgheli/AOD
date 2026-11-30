@@ -11,7 +11,7 @@ SEARCH_URL = ("https://divar.ir/s/mashhad/laptop-notebook-macbook?recent_ads=1d"
 ADS_LIMIT = -1
 
 # Ads containing these keywords in their title will be ignored.
-EXCLUDED_TITLE_KEYWORDS = ["اقساط", "قسط", "اقساطی"]
+EXCLUDED_TITLE_KEYWORDS = ["اقساط", "قسط", "اقساطی", "فسطی", "حراج", "جشنواره", "شرایط"]
 
 BROWSER_EXECUTABLE = "/snap/bin/chromium"
 

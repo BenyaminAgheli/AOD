@@ -192,7 +192,7 @@ async def extract_details(page):
         "برند": "brand",
         "حافظه داخلی": "storage",
         "اندازهٔ صفحه": "screen_size",
-        "اندازه صفحه": "screen_size",
+        #"اندازه صفحه": "screen_size",
         "مقدار رم": "ram",
         "رنگ": "color",
         "قیمت": "price"
@@ -228,6 +228,12 @@ async def extract_details(page):
         value = (await value_locator.first.inner_text()).strip()
 
         key = field_mapping.get(field_title)
+        
+        if key == "brand":
+            if value:
+                value = value.split(" - ")[0]
+
+        #print(key,value)
 
         if key:
             details[key] = value
@@ -248,7 +254,7 @@ async def extract_details(page):
             )
 
             if match:
-                details["last_update"] = match.group(1).strip()
+                details["last_update"] = (match.group(1).strip()).split("،")[0]
                 break
 
     return details

@@ -24,7 +24,11 @@ async def main():
     # Preserve the previous behavior: process today's links that are
     # included in the global archive block for the current date.
     links_to_process = all_ads.get(TODAY, [])
-
+    # links_to_process = [
+    #     "https://divar.ir/v/%D9%81%D8%B1%D9%88%D8%B4-%D9%84%D9%BE-%D8%AA%D8%A7%D9%BE-%D8%AD%D8%B1%D9%81%D9%87-%D8%A7%DB%8C-asus-transformer-3-pro/waNET0mG",
+    #     "https://divar.ir/v/%D9%84%D9%BE%D8%AA%D8%A7%D9%BE-%D8%AF%D9%84-%D8%AA%D8%A7%DA%86-dell-5420-%D8%B3%D8%A8%DA%A9-%D9%88-%D8%AE%D9%88%D8%B4-%D8%B3%D8%A7%D8%AE%D8%AA/gavf0Cno",
+    #     "https://divar.ir/v/%D9%84%D9%BE-%D8%AA%D8%A7%D9%BE/waNAzmXW",
+    # ]
     # Also include today's links that were already present in the daily
     # file but were excluded from the global block because they existed
     # yesterday, matching the previous details script's input behavior
